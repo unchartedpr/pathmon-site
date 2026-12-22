@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pathmon Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1d1d1f;
+    --muted: #5c5c61;
+    --rule: #d9d9de;
+    --link: #0b57d0;
+    --box: #f5f5f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --fg: #f2f2f4;
+      --muted: #a6a6ad;
+      --rule: #3a3a3e;
+      --link: #8ab4f8;
+      --box: #26262a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 1rem 0 0.25rem; }
+  h2 { font-size: 1.25rem; line-height: 1.3; margin: 2.2rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.05rem; line-height: 1.35; margin: 1.5rem 0 0.3rem; }
+  p, ul, ol { margin: 0.6rem 0; }
+  ul, ol { padding-left: 1.4rem; }
+  li { margin: 0.3rem 0; }
+  a { color: var(--link); }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--box); padding: 0.1em 0.3em; border-radius: 4px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); margin: 0; }
+  .box { background: var(--box); border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1.2rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Pathmon Support</h1>
+<p class="meta">Help for Pathmon, a menu bar network monitor for Mac.</p>
+
+<h2>What Pathmon is</h2>
+<p>Pathmon measures latency, packet loss, jitter, DNS, TCP and HTTPS behavior against endpoints you configure, plus your router (default gateway). Fixed rules then suggest where a problem is likely to be: your local link, your router, your DNS resolver, upstream, or the destination. Pathmon has no account, no analytics and no telemetry. Your measurements stay on your Mac.</p>
+<p>Pathmon is not a network scanner, discovery tool or packet-capture tool.</p>
+
+<h2>Requirements</h2>
+<ul>
+<li>A Mac with Apple silicon.</li>
+<li>macOS 14 or later.</li>
+</ul>
+
+<h2>Get started</h2>
+<ol>
+<li>Open Pathmon. The main window opens and an item appears in the menu bar. Monitoring starts automatically.</li>
+<li>Click the menu bar item to see health, latency, loss, jitter and your current connection. From there you can open the dashboard, pause or start monitoring, run Quick Diagnostics, open Settings or quit.</li>
+<li>In the main window, use the sidebar: Overview, Targets, History, Diagnostics, Events, Export and Settings (Command-1 to Command-7).</li>
+</ol>
+<p>In Settings &gt; General you can choose what the menu bar shows, stop monitoring from starting at launch, start with only the menu bar item (turn off "Show dashboard at launch"), or launch Pathmon at login.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><strong>Notifications.</strong> Pathmon asks the first time monitoring starts. This is optional. If you decline, incidents still appear in the app.</li>
+<li><strong>Local Network.</strong> macOS may ask whether Pathmon can find and connect to devices on your local network. Pathmon uses this to probe your router and other local targets you add. If you decline, those probes may fail and show as local errors.</li>
+<li><strong>Login item.</strong> Only if you turn on "Launch Pathmon at login". It is off by default. macOS may ask you to approve it in System Settings &gt; General &gt; Login Items &amp; Extensions.</li>
+</ul>
+
+<h2>Your history</h2>
+<p>Pathmon keeps probe results, events, incidents and gaps on your Mac. Raw samples are kept for 48 hours. Minute summaries, events, incidents and gaps are kept for 30 days by default. You can set this from 1 to 365 days in Settings &gt; Data.</p>
+<p>The Mac App Store version keeps the history database here:</p>
+<p><code>~/Library/Containers/com.techlanes.pathmon/Data/Library/Application Support/Pathmon/pathmon.sqlite</code></p>
+<p>The database is not encrypted. It can include local network addresses such as your router's, so treat it as private.</p>
+<h3>To clear it</h3>
+<ul>
+<li>Choose Settings &gt; Data, click "Delete All History...", then confirm. Your settings and targets are kept. Pathmon records one event noting that the history was deleted.</li>
+<li>To remove everything, quit Pathmon, turn off launch at login, move Pathmon to the Trash and delete <code>~/Library/Containers/com.techlanes.pathmon</code>. Reports you exported are separate files. Delete them yourself.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+
+<h3>1. Does Pathmon collect or send any data?</h3>
+<p>The developer receives no data from the app. Pathmon sends only its own network probes, to the destinations it monitors. Those destinations can see your IP address, and your DNS resolver sees the DNS queries. See the <a href="privacy.html">privacy policy</a>.</p>
+
+<h3>2. What does Pathmon check by default?</h3>
+<ul>
+<li>Ping (ICMP): your default gateway, 1.1.1.1 and 8.8.8.8, every second.</li>
+<li>DNS: your system's resolvers, asking for <code>www.apple.com</code>, every 10 seconds.</li>
+<li>TCP: 1.1.1.1 port 443, every 15 seconds.</li>
+<li>HTTPS: <code>https://www.apple.com/library/test/success.html</code> and <code>https://www.google.com/generate_204</code>, every 30 seconds.</li>
+</ul>
+<p>You can change, disable or add targets on the Targets screen. Each target is a single host name, IP address or <code>https://</code> URL. Ranges and wildcards are rejected. Up to 20 targets can be enabled at once.</p>
+
+<h3>3. Why does Pathmon have permission for incoming network connections?</h3>
+<p>The Mac App Store version runs in the macOS App Sandbox. It declares the "network server" permission only because macOS requires it for the app to receive replies to its own pings. Pathmon does not run a server and does not accept incoming connections.</p>
+
+<h3>4. My router or another host never answers ping. Is it down?</h3>
+<p>Not necessarily. Some routers and servers drop or limit ping. For a target that has never answered, Pathmon says it cannot assess it and opens no incident. Compare with the TCP and HTTPS results. If it is your router, also check System Settings &gt; Privacy &amp; Security &gt; Local Network.</p>
+
+<h3>5. I do not get notifications.</h3>
+<p>Check that notifications are turned on in Pathmon's Settings &gt; Notifications, that Pathmon is allowed in System Settings &gt; Notifications, and that a Focus mode is not hiding them. Pathmon sends at most one notification per target every 5 minutes. It sends none during sleep, pauses or the short grace period after waking or a network change.</p>
+
+<h3>6. Does closing the window stop monitoring?</h3>
+<p>No. Pathmon keeps running in the menu bar. Choose Quit Pathmon in the menu bar panel, or press Command-Q, to stop all probing.</p>
+
+<h3>7. Can I save a report?</h3>
+<p>Yes. Open the Export screen, choose JSON, Markdown or CSV and a time range, then pick where to save the file. Nothing is uploaded. Redaction of local IP addresses and interface names is on by default. Public addresses and names you entered are not changed, so read a report before you share it.</p>
+
+<h2>Contact</h2>
+<p>Write to <a href="mailto:mcervoni@techlanes.io">mcervoni@techlanes.io</a>. Please say which macOS version and which Pathmon version you use (Settings &gt; General &gt; About), and what you did before the problem. Check reports and screenshots for private network information before you send them.</p>
+
+<p><a href="privacy.html">Privacy policy</a></p>
+</main>
+</body>
+</html>

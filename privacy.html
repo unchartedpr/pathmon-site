@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pathmon Privacy Policy</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1d1d1f;
+    --muted: #5c5c61;
+    --rule: #d9d9de;
+    --link: #0b57d0;
+    --box: #f5f5f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --fg: #f2f2f4;
+      --muted: #a6a6ad;
+      --rule: #3a3a3e;
+      --link: #8ab4f8;
+      --box: #26262a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 1rem 0 0.25rem; }
+  h2 { font-size: 1.25rem; line-height: 1.3; margin: 2.2rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  p, ul { margin: 0.6rem 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: 0.3rem 0; }
+  a { color: var(--link); }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--box); padding: 0.1em 0.3em; border-radius: 4px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); margin: 0; }
+  .summary { background: var(--box); border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1.4rem 0; }
+  .summary p { margin: 0.3rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Pathmon Privacy Policy</h1>
+<p class="meta">Effective date: December 22, 2026</p>
+
+<p>This policy applies to Pathmon for Mac (version 1.0), a menu bar network monitor published by Marcel Cervoni, an individual developer. It covers the Mac App Store version and the version you download directly from the developer. This policy is published at <a href="https://pathmon.techlanes.io/privacy.html">https://pathmon.techlanes.io/privacy.html</a>.</p>
+
+<div class="summary">
+<p><strong>Summary</strong></p>
+<ul>
+<li>Pathmon has no account, no developer server, no analytics, no telemetry, no crash reporting, no advertising and no tracking.</li>
+<li>The developer receives no data from the app.</li>
+<li>Pathmon sends small network probes to the destinations it monitors, and nothing else. Those destinations can see your IP address (see "What Pathmon sends over the network").</li>
+<li>Your measurements and settings are stored only on your Mac. Pathmon writes a file elsewhere only when you export a report and choose where to save it.</li>
+</ul>
+</div>
+
+<h2>What Pathmon sends over the network</h2>
+<p>Pathmon measures your connection by sending its own probes and reading the replies. It opens network connections only for this. It does not run a server and does not accept incoming connections. (The Mac App Store version declares the App Sandbox "network server" permission only because macOS requires it for the app to receive replies to its own pings.)</p>
+<ul>
+<li><strong>ICMP echo (ping).</strong> Default destination: your default gateway (read from your Mac's network settings), 1.1.1.1 (Cloudflare), 8.8.8.8 (Google). One echo per second each.</li>
+<li><strong>DNS query (UDP port 53).</strong> Default destination: your system's configured DNS resolvers (up to three). Asks for <code>www.apple.com</code>, every 10 seconds.</li>
+<li><strong>TCP connect.</strong> Default destination: 1.1.1.1 port 443. Every 15 seconds. The connection is opened and closed; no data is sent.</li>
+<li><strong>HTTPS request.</strong> Default destination: <code>https://www.apple.com/library/test/success.html</code> and <code>https://www.google.com/generate_204</code>. Every 30 seconds. A HEAD request (a GET if the server rejects HEAD; the response body is not kept). The request header is <code>User-Agent: Pathmon/1.0 (connectivity probe)</code>. Certificates are validated normally, redirects are not followed, and no cookies, cache or credentials are kept.</li>
+</ul>
+<p>You can change, disable or add targets. Any target you add is probed in the same way at the rate you set.</p>
+<p>Like any connection, a probe lets the destination see your public IP address and the probe itself. Your DNS resolver also sees the DNS queries, and host names such as <code>www.apple.com</code> in a probe are looked up through your normal system resolver, which sees them too. These servers are run by third parties (for example Apple, Google, Cloudflare or your network provider), not by the developer, and their own privacy policies apply to what they do with the requests. Pathmon does not look up or record your public IP address itself.</p>
+
+<h2>What Pathmon does not collect or use</h2>
+<ul>
+<li>No analytics, usage statistics, advertising identifiers or other identifiers.</li>
+<li>No Wi-Fi network name (SSID) and no location. Pathmon does not use Location Services.</li>
+<li>No contacts, camera or microphone.</li>
+<li>No packet capture, traffic contents, browsing history or page content.</li>
+<li>No passwords. HTTPS targets with a user name or password in the URL are rejected.</li>
+</ul>
+
+<h2>What is stored on your Mac</h2>
+<ul>
+<li><strong>History database</strong> (SQLite file <code>pathmon.sqlite</code>, plus <code>-wal</code> and <code>-shm</code> files while the app runs). Probe results (time, target, outcome, round-trip time, resolver address for DNS), per-minute summaries, events, incidents and monitoring gaps. Events and diagnostic text can include local network addresses such as your gateway. Treat it as private network information.</li>
+<li><strong>Settings</strong> (UserDefaults, domain <code>com.techlanes.pathmon</code>, key <code>pathmon.settings</code>). Your targets, thresholds, retention setting, appearance and menu bar choices, notification and launch-at-login choices, and a flag per gateway address recording whether the gateway has answered ping.</li>
+<li><strong>Damaged-database copy</strong> (<code>pathmon.corrupt-&lt;time&gt;.sqlite</code>). Created only if the database is damaged; the old file is moved aside and a new one is started.</li>
+</ul>
+<p>Where it is stored depends on the version:</p>
+<ul>
+<li><strong>Mac App Store version (App Sandbox):</strong> inside the app's container, <code>~/Library/Containers/com.techlanes.pathmon/Data/</code>. The database is in the <code>Library/Application Support/Pathmon/</code> folder inside it, and the settings are in the container's <code>Library/Preferences/</code>. Pathmon asks macOS for its Application Support folder, which for a sandboxed app is inside the container.</li>
+<li><strong>Direct download version (no App Sandbox):</strong> the database is in <code>~/Library/Application Support/Pathmon/</code>, and the settings are in <code>~/Library/Preferences/com.techlanes.pathmon.plist</code>.</li>
+</ul>
+<p>The history folder is created readable only by your user account, and the database file is not encrypted.</p>
+
+<h3>Retention</h3>
+<p>By default, Pathmon keeps raw probe samples for 48 hours (fixed), and keeps minute summaries, events, closed incidents and gaps for 30 days. You can set the 30-day period anywhere from 1 to 365 days in Settings. Older data is removed at launch and then hourly. Reducing the period asks for confirmation before deleting anything. Settings are kept until you delete them.</p>
+
+<h2>Logs</h2>
+<p>Pathmon writes a few messages to the macOS system log (subsystem <code>com.techlanes.pathmon</code>), for example when it recovers from a damaged database. The system keeps those logs, not Pathmon. They contain no probe contents. Pathmon writes no log files of its own.</p>
+
+<h2>Exports</h2>
+<p>Pathmon writes a report only when you choose Export and pick a file location in the save dialog. It does not upload or send reports. A report contains stored measurements, events, incidents, monitoring gaps, your target definitions and a settings summary for the time range you select. Redaction is on by default and replaces private, loopback, link-local and carrier-grade NAT IP addresses and network interface names. Public addresses and host names you entered are not changed, so review a report before you share it.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><strong>Notifications.</strong> Why: to tell you about connection incidents and recoveries. Notifications are generated on your Mac, and Pathmon uses no push service. If you decline: the app works; incidents show only in the app.</li>
+<li><strong>Local Network</strong> (macOS may ask). Why: to probe your router and other devices on your local network that you monitor. If you decline: probes to local targets may fail and show as local errors.</li>
+<li><strong>Launch at login</strong> (only if you turn it on in Settings). Why: to start Pathmon when you log in. If you decline: Pathmon does not start at login.</li>
+</ul>
+
+<h2>Deleting your data</h2>
+<ul>
+<li><strong>In the app:</strong> Settings &gt; Data &gt; Delete All History removes all stored measurements, events, incidents and gaps. Your settings and targets are kept. Pathmon then records one event noting that the history was deleted.</li>
+<li><strong>Uninstalling:</strong> quit Pathmon, turn off Launch at login, and move <code>Pathmon.app</code> to the Trash. Then remove the data folder for your version:
+<ul>
+<li>Mac App Store version: delete <code>~/Library/Containers/com.techlanes.pathmon</code>.</li>
+<li>Direct download version: delete <code>~/Library/Application Support/Pathmon</code> and run <code>defaults delete com.techlanes.pathmon</code> (or delete <code>~/Library/Preferences/com.techlanes.pathmon.plist</code>).</li>
+</ul>
+</li>
+<li>Remove any reports you exported, and Pathmon's entries in System Settings if you wish.</li>
+</ul>
+
+<h2>Sharing and selling</h2>
+<p>The developer receives none of your data, so the developer does not sell, share or use your data for tracking or advertising. The only parties that see anything are the destinations you probe and your DNS resolver, as described above.</p>
+
+<h2>Children</h2>
+<p>Pathmon is a general-purpose network tool and is not directed at children. It collects no personal information from anyone.</p>
+
+<h2>Changes to this policy</h2>
+<p>If the app's data practices change, this policy will be updated and the effective date changed. The current version is always at <a href="https://pathmon.techlanes.io/privacy.html">https://pathmon.techlanes.io/privacy.html</a>.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:mcervoni@techlanes.io">mcervoni@techlanes.io</a></p>
+
+<p><a href="./">Pathmon Support</a></p>
+</main>
+</body>
+</html>
