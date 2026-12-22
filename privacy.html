@@ -85,13 +85,13 @@
 <h2>What is stored on your Mac</h2>
 <ul>
 <li><strong>History database</strong> (SQLite file <code>pathmon.sqlite</code>, plus <code>-wal</code> and <code>-shm</code> files while the app runs). Probe results (time, target, outcome, round-trip time, resolver address for DNS), per-minute summaries, events, incidents and monitoring gaps. Events and diagnostic text can include local network addresses such as your gateway. Treat it as private network information.</li>
-<li><strong>Settings</strong> (UserDefaults, domain <code>com.techlanes.pathmon</code>, key <code>pathmon.settings</code>). Your targets, thresholds, retention setting, appearance and menu bar choices, notification and launch-at-login choices, and a flag per gateway address recording whether the gateway has answered ping.</li>
+<li><strong>Settings</strong> (UserDefaults, domain <code>io.techlanes.pathmon</code>, key <code>pathmon.settings</code>). Your targets, thresholds, retention setting, appearance and menu bar choices, notification and launch-at-login choices, and a flag per gateway address recording whether the gateway has answered ping.</li>
 <li><strong>Damaged-database copy</strong> (<code>pathmon.corrupt-&lt;time&gt;.sqlite</code>). Created only if the database is damaged; the old file is moved aside and a new one is started.</li>
 </ul>
 <p>Where it is stored depends on the version:</p>
 <ul>
-<li><strong>Mac App Store version (App Sandbox):</strong> inside the app's container, <code>~/Library/Containers/com.techlanes.pathmon/Data/</code>. The database is in the <code>Library/Application Support/Pathmon/</code> folder inside it, and the settings are in the container's <code>Library/Preferences/</code>. Pathmon asks macOS for its Application Support folder, which for a sandboxed app is inside the container.</li>
-<li><strong>Direct download version (no App Sandbox):</strong> the database is in <code>~/Library/Application Support/Pathmon/</code>, and the settings are in <code>~/Library/Preferences/com.techlanes.pathmon.plist</code>.</li>
+<li><strong>Mac App Store version (App Sandbox):</strong> inside the app's container, <code>~/Library/Containers/io.techlanes.pathmon/Data/</code>. The database is in the <code>Library/Application Support/Pathmon/</code> folder inside it, and the settings are in the container's <code>Library/Preferences/</code>. Pathmon asks macOS for its Application Support folder, which for a sandboxed app is inside the container.</li>
+<li><strong>Direct download version (no App Sandbox):</strong> the database is in <code>~/Library/Application Support/Pathmon/</code>, and the settings are in <code>~/Library/Preferences/io.techlanes.pathmon.plist</code>.</li>
 </ul>
 <p>The history folder is created readable only by your user account, and the database file is not encrypted.</p>
 
@@ -99,7 +99,7 @@
 <p>By default, Pathmon keeps raw probe samples for 48 hours (fixed), and keeps minute summaries, events, closed incidents and gaps for 30 days. You can set the 30-day period anywhere from 1 to 365 days in Settings. Older data is removed at launch and then hourly. Reducing the period asks for confirmation before deleting anything. Settings are kept until you delete them.</p>
 
 <h2>Logs</h2>
-<p>Pathmon writes a few messages to the macOS system log (subsystem <code>com.techlanes.pathmon</code>), for example when it recovers from a damaged database. The system keeps those logs, not Pathmon. They contain no probe contents. Pathmon writes no log files of its own.</p>
+<p>Pathmon writes a few messages to the macOS system log (subsystem <code>io.techlanes.pathmon</code>), for example when it recovers from a damaged database. The system keeps those logs, not Pathmon. They contain no probe contents. Pathmon writes no log files of its own.</p>
 
 <h2>Exports</h2>
 <p>Pathmon writes a report only when you choose Export and pick a file location in the save dialog. It does not upload or send reports. A report contains stored measurements, events, incidents, monitoring gaps, your target definitions and a settings summary for the time range you select. Redaction is on by default and replaces private, loopback, link-local and carrier-grade NAT IP addresses and network interface names. Public addresses and host names you entered are not changed, so review a report before you share it.</p>
@@ -116,8 +116,8 @@
 <li><strong>In the app:</strong> Settings &gt; Data &gt; Delete All History removes all stored measurements, events, incidents and gaps. Your settings and targets are kept. Pathmon then records one event noting that the history was deleted.</li>
 <li><strong>Uninstalling:</strong> quit Pathmon, turn off Launch at login, and move <code>Pathmon.app</code> to the Trash. Then remove the data folder for your version:
 <ul>
-<li>Mac App Store version: delete <code>~/Library/Containers/com.techlanes.pathmon</code>.</li>
-<li>Direct download version: delete <code>~/Library/Application Support/Pathmon</code> and run <code>defaults delete com.techlanes.pathmon</code> (or delete <code>~/Library/Preferences/com.techlanes.pathmon.plist</code>).</li>
+<li>Mac App Store version: delete <code>~/Library/Containers/io.techlanes.pathmon</code>.</li>
+<li>Direct download version: delete <code>~/Library/Application Support/Pathmon</code> and run <code>defaults delete io.techlanes.pathmon</code> (or delete <code>~/Library/Preferences/io.techlanes.pathmon.plist</code>).</li>
 </ul>
 </li>
 <li>Remove any reports you exported, and Pathmon's entries in System Settings if you wish.</li>
