@@ -48,7 +48,7 @@
 <body>
 <main>
 <h1>Pathmon Privacy Policy</h1>
-<p class="meta">Effective date: December 22, 2026</p>
+<p class="meta">Effective date: December 23, 2026</p>
 
 <p>This policy applies to Pathmon for Mac (version 1.0), a menu bar network monitor published by Marcel Cervoni, an individual developer. It covers the Mac App Store version and the version you download directly from the developer. This policy is published at <a href="https://pathmon.techlanes.io/privacy.html">https://pathmon.techlanes.io/privacy.html</a>.</p>
 
@@ -58,7 +58,7 @@
 <li>Pathmon has no account, no developer server, no analytics, no telemetry, no crash reporting, no advertising and no tracking.</li>
 <li>The developer receives no data from the app.</li>
 <li>Pathmon sends small network probes to the destinations it monitors, and nothing else. Those destinations can see your IP address (see "What Pathmon sends over the network").</li>
-<li>Your measurements and settings are stored only on your Mac. Pathmon writes a file elsewhere only when you export a report and choose where to save it.</li>
+<li>Your measurements and settings are stored only on your Mac. Pathmon writes a file elsewhere only when you export a report or a targets backup and choose where to save it.</li>
 </ul>
 </div>
 
@@ -67,10 +67,10 @@
 <ul>
 <li><strong>ICMP echo (ping).</strong> Default destination: your default gateway (read from your Mac's network settings), 1.1.1.1 (Cloudflare), 8.8.8.8 (Google). One echo per second each.</li>
 <li><strong>DNS query (UDP port 53).</strong> Default destination: your system's configured DNS resolvers (up to three). Asks for <code>www.apple.com</code>, every 10 seconds.</li>
-<li><strong>TCP connect.</strong> Default destination: 1.1.1.1 port 443. Every 15 seconds. The connection is opened and closed; no data is sent.</li>
+<li><strong>TCP connect.</strong> Default destination: <code>www.apple.com</code> port 443 (Apple). Every 15 seconds. The connection is opened and closed; no data is sent.</li>
 <li><strong>HTTPS request.</strong> Default destination: <code>https://www.apple.com/library/test/success.html</code> and <code>https://www.google.com/generate_204</code>. Every 30 seconds. A HEAD request (a GET if the server rejects HEAD; the response body is not kept). The request header is <code>User-Agent: Pathmon/1.0 (connectivity probe)</code>. Certificates are validated normally, redirects are not followed, and no cookies, cache or credentials are kept.</li>
 </ul>
-<p>You can change, disable or add targets. Any target you add is probed in the same way at the rate you set.</p>
+<p>You can change, disable or add targets. Any target you add is probed in the same way at the rate you set. Earlier builds used 1.1.1.1 port 443 (Cloudflare) as the default TCP destination; if your saved target list still has it, Pathmon keeps connecting to it until you change it or reset targets to the defaults.</p>
 <p>Like any connection, a probe lets the destination see your public IP address and the probe itself. Your DNS resolver also sees the DNS queries, and host names such as <code>www.apple.com</code> in a probe are looked up through your normal system resolver, which sees them too. These servers are run by third parties (for example Apple, Google, Cloudflare or your network provider), not by the developer, and their own privacy policies apply to what they do with the requests. Pathmon does not look up or record your public IP address itself.</p>
 
 <h2>What Pathmon does not collect or use</h2>
@@ -85,7 +85,7 @@
 <h2>What is stored on your Mac</h2>
 <ul>
 <li><strong>History database</strong> (SQLite file <code>pathmon.sqlite</code>, plus <code>-wal</code> and <code>-shm</code> files while the app runs). Probe results (time, target, outcome, round-trip time, resolver address for DNS), per-minute summaries, events, incidents and monitoring gaps. Events and diagnostic text can include local network addresses such as your gateway. Treat it as private network information.</li>
-<li><strong>Settings</strong> (UserDefaults, domain <code>io.techlanes.pathmon</code>, key <code>pathmon.settings</code>). Your targets, thresholds, retention setting, appearance and menu bar choices, notification and launch-at-login choices, and a flag per gateway address recording whether the gateway has answered ping.</li>
+<li><strong>Settings</strong> (UserDefaults, domain <code>io.techlanes.pathmon</code>, key <code>pathmon.settings</code>). Your targets, thresholds, retention setting, appearance and menu bar choices, notification and launch-at-login choices, and a flag per gateway address recording whether the gateway has answered ping. Under the key <code>answeredEndpoints</code>, for each target, the destination (address, host name, port or URL) that last answered successfully; entries for deleted targets are removed.</li>
 <li><strong>Damaged-database copy</strong> (<code>pathmon.corrupt-&lt;time&gt;.sqlite</code>). Created only if the database is damaged; the old file is moved aside and a new one is started.</li>
 </ul>
 <p>Where it is stored depends on the version:</p>
@@ -104,6 +104,9 @@
 <h2>Exports</h2>
 <p>Pathmon writes a report only when you choose Export and pick a file location in the save dialog. It does not upload or send reports. A report contains stored measurements, events, incidents, monitoring gaps, your target definitions and a settings summary for the time range you select. Redaction is on by default and replaces private, loopback, link-local and carrier-grade NAT IP addresses and network interface names. Public addresses and host names you entered are not changed, so review a report before you share it.</p>
 
+<h2>Targets backup</h2>
+<p>You can save your target list to a file (Settings &gt; Data &gt; Export targets) and read it back with Import targets. The file contains your target definitions, including host names, IP addresses and URLs as you entered them, and their options, but no history or measurements. It is not redacted. It stays where you save it: Pathmon does not upload or send it, and reads a backup file only when you choose it in the open dialog.</p>
+
 <h2>Permissions</h2>
 <ul>
 <li><strong>Notifications.</strong> Why: to tell you about connection incidents and recoveries. Notifications are generated on your Mac, and Pathmon uses no push service. If you decline: the app works; incidents show only in the app.</li>
@@ -120,7 +123,7 @@
 <li>Direct download version: delete <code>~/Library/Application Support/Pathmon</code> and run <code>defaults delete io.techlanes.pathmon</code> (or delete <code>~/Library/Preferences/io.techlanes.pathmon.plist</code>).</li>
 </ul>
 </li>
-<li>Remove any reports you exported, and Pathmon's entries in System Settings if you wish.</li>
+<li>Remove any reports and targets backups you exported, and Pathmon's entries in System Settings if you wish.</li>
 </ul>
 
 <h2>Sharing and selling</h2>

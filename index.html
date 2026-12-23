@@ -95,25 +95,30 @@
 <ul>
 <li>Ping (ICMP): your default gateway, 1.1.1.1 and 8.8.8.8, every second.</li>
 <li>DNS: your system's resolvers, asking for <code>www.apple.com</code>, every 10 seconds.</li>
-<li>TCP: 1.1.1.1 port 443, every 15 seconds.</li>
+<li>TCP: <code>www.apple.com</code> port 443, every 15 seconds.</li>
 <li>HTTPS: <code>https://www.apple.com/library/test/success.html</code> and <code>https://www.google.com/generate_204</code>, every 30 seconds.</li>
 </ul>
-<p>You can change, disable or add targets on the Targets screen. Each target is a single host name, IP address or <code>https://</code> URL. Ranges and wildcards are rejected. Up to 20 targets can be enabled at once.</p>
+<p>You can change, disable or add targets on the Targets screen. Each target is a single host name, IP address or <code>https://</code> URL. Ranges and wildcards are rejected. There is no limit on the number of targets. Large lists use more network traffic, CPU and history storage, and checks can run later than their interval, especially when targets do not answer. Pathmon shows a note above 50 enabled targets.</p>
+<p>If you updated from an earlier version, your saved list may still have the old TCP check (1.1.1.1 port 443). "Reset to Defaults" on the Targets screen gives the current set, but removes your own targets, so back them up first.</p>
 
 <h3>3. Why does Pathmon have permission for incoming network connections?</h3>
 <p>The Mac App Store version runs in the macOS App Sandbox. It declares the "network server" permission only because macOS requires it for the app to receive replies to its own pings. Pathmon does not run a server and does not accept incoming connections.</p>
 
-<h3>4. My router or another host never answers ping. Is it down?</h3>
-<p>Not necessarily. Some routers and servers drop or limit ping. For a target that has never answered, Pathmon says it cannot assess it and opens no incident. Compare with the TCP and HTTPS results. If it is your router, also check System Settings &gt; Privacy &amp; Security &gt; Local Network.</p>
+<h3>4. A target never answers. Is it down?</h3>
+<p>Not necessarily. Some routers and servers ignore ping, and some networks block certain connections. For a target of any type that has never succeeded, Pathmon says on the Diagnostics screen that it cannot assess it, and opens no incident and sends no notification until it has succeeded once. A target that has worked before is assessed even after a restart. If it is your router, compare with the TCP and HTTPS results and check System Settings &gt; Privacy &amp; Security &gt; Local Network.</p>
 
 <h3>5. I do not get notifications.</h3>
 <p>Check that notifications are turned on in Pathmon's Settings &gt; Notifications, that Pathmon is allowed in System Settings &gt; Notifications, and that a Focus mode is not hiding them. Pathmon sends at most one notification per target every 5 minutes. It sends none during sleep, pauses or the short grace period after waking or a network change.</p>
+<p>Notifications that arrive close together are grouped into one summary, so they can arrive a little later: usually up to 10 seconds, or up to a minute shortly after another notification.</p>
 
 <h3>6. Does closing the window stop monitoring?</h3>
 <p>No. Pathmon keeps running in the menu bar. Choose Quit Pathmon in the menu bar panel, or press Command-Q, to stop all probing.</p>
 
 <h3>7. Can I save a report?</h3>
 <p>Yes. Open the Export screen, choose JSON, Markdown or CSV and a time range, then pick where to save the file. Nothing is uploaded. Redaction of local IP addresses and interface names is on by default. Public addresses and names you entered are not changed, so read a report before you share it.</p>
+
+<h3>8. How do I back up my targets?</h3>
+<p>Open Settings &gt; Data and choose "Export targets…". The file holds your targets and their options, not history or measurements. To restore it, choose "Import targets…", then add the targets to your current list or replace the list. Duplicate and invalid entries are skipped and listed. The file contains host names, IP addresses and URLs as you entered them, so keep it private.</p>
 
 <h2>Contact</h2>
 <p>Write to <a href="mailto:mcervoni@techlanes.io">mcervoni@techlanes.io</a>. Please say which macOS version and which Pathmon version you use (Settings &gt; General &gt; About), and what you did before the problem. Check reports and screenshots for private network information before you send them.</p>
