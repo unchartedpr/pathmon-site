@@ -79,10 +79,10 @@
 <p>Pathmon keeps probe results, events, incidents and gaps on your Mac. Raw samples are kept for 48 hours. Minute summaries, events, incidents and gaps are kept for 30 days by default. You can set this from 1 to 365 days in Settings &gt; Data.</p>
 <p>The Mac App Store version keeps the history database here:</p>
 <p><code>~/Library/Containers/io.techlanes.pathmon/Data/Library/Application Support/Pathmon/pathmon.sqlite</code></p>
-<p>The database is not encrypted. It can include local network addresses such as your router's, so treat it as private.</p>
+<p>The database is readable only by your user account, but it is not encrypted. It can include local network addresses such as your router's, so treat it as private.</p>
 <h3>To clear it</h3>
 <ul>
-<li>Choose Settings &gt; Data, click "Delete All History...", then confirm. Your settings and targets are kept. Pathmon records one event noting that the history was deleted.</li>
+<li>Choose Settings &gt; Data, click "Delete All History…", then confirm. Your settings and targets are kept, and so are any copies Pathmon made of a damaged database or of settings it could not read (see the <a href="privacy.html">privacy policy</a>). Pathmon records one event noting that the history was deleted.</li>
 <li>To remove everything, quit Pathmon, turn off launch at login, move Pathmon to the Trash and delete <code>~/Library/Containers/io.techlanes.pathmon</code>. Reports you exported are separate files. Delete them yourself.</li>
 </ul>
 
@@ -99,7 +99,7 @@
 <li>HTTPS: <code>https://www.apple.com/library/test/success.html</code> and <code>https://www.google.com/generate_204</code>, every 30 seconds.</li>
 </ul>
 <p>You can change, disable or add targets on the Targets screen. Each target is a single host name, IP address or <code>https://</code> URL. Ranges and wildcards are rejected. There is no limit on the number of targets. Large lists use more network traffic, CPU and history storage, and checks can run later than their interval, especially when targets do not answer. Pathmon shows a note above 50 enabled targets.</p>
-<p>If you updated from an earlier version, your saved list may still have the old TCP check (1.1.1.1 port 443). "Reset to Defaults" on the Targets screen gives the current set, but removes your own targets, so back them up first.</p>
+<p>If you updated from an earlier version, your saved list may still have the old TCP check (1.1.1.1 port 443). "Reset to Defaults" on the Targets screen gives the current set, but removes your own targets and changes, and forgets that your gateway answered ping. Back up your targets first.</p>
 
 <h3>3. Why does Pathmon have permission for incoming network connections?</h3>
 <p>The Mac App Store version runs in the macOS App Sandbox. It declares the "network server" permission only because macOS requires it for the app to receive replies to its own pings. Pathmon does not run a server and does not accept incoming connections.</p>
@@ -115,10 +115,13 @@
 <p>No. Pathmon keeps running in the menu bar. Choose Quit Pathmon in the menu bar panel, or press Command-Q, to stop all probing.</p>
 
 <h3>7. Can I save a report?</h3>
-<p>Yes. Open the Export screen, choose JSON, Markdown or CSV and a time range, then pick where to save the file. Nothing is uploaded. Redaction of local IP addresses and interface names is on by default. Public addresses and names you entered are not changed, so read a report before you share it.</p>
+<p>Yes. Open the Export screen, choose JSON, Markdown or CSV and a time range, then pick where to save the file. Nothing is uploaded. Redaction of local IP addresses and interface names is on by default. It works by pattern matching and can miss unusual names. Public addresses and names you entered are not changed, so read a report before you share it. The CSV of raw samples covers the last 24 hours only.</p>
 
 <h3>8. How do I back up my targets?</h3>
-<p>Open Settings &gt; Data and choose "Export targets…". The file holds your targets and their options, not history or measurements. To restore it, choose "Import targets…", then add the targets to your current list or replace the list. Duplicate and invalid entries are skipped and listed. The file contains host names, IP addresses and URLs as you entered them, so keep it private.</p>
+<p>Open Settings &gt; Data and choose "Export Targets…". The file holds your targets and their options, not history or measurements. To restore it, choose "Import Targets…", then add the targets to your current list or replace the list. Duplicate and invalid entries are skipped and listed. The file contains host names, IP addresses and URLs as you entered them, so keep it private.</p>
+
+<h3>9. Pathmon says it could not read my settings or targets.</h3>
+<p>Pathmon keeps a copy of the stored data in its preferences and names it in the message. If only some targets could not be read, the others are kept and monitored. If no settings could be read, Pathmon starts with the default settings and keeps history for 365 days so that nothing is removed early. Check the number in Settings &gt; Data, then add your targets again or import a targets backup.</p>
 
 <h2>Contact</h2>
 <p>Write to <a href="mailto:mcervoni@techlanes.io">mcervoni@techlanes.io</a>. Please say which macOS version and which Pathmon version you use (Settings &gt; General &gt; About), and what you did before the problem. Check reports and screenshots for private network information before you send them.</p>
