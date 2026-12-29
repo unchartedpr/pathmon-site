@@ -63,7 +63,7 @@
 </div>
 
 <h2>What Pathmon sends over the network</h2>
-<p>Pathmon measures your connection by sending its own probes and reading the replies. It opens network connections only for this. It does not run a server and does not accept incoming connections. (The Mac App Store version declares the App Sandbox "network server" permission only because macOS requires it for the app to receive replies to its own pings.)</p>
+<p>Pathmon measures your connection by sending its own probes and reading the replies. It opens network connections only for this. It does not run a server and does not accept incoming connections.</p>
 <ul>
 <li><strong>ICMP echo (ping).</strong> Default destination: your default gateway (read from your Mac's network settings), 1.1.1.1 (Cloudflare), 8.8.8.8 (Google). One echo per second each.</li>
 <li><strong>DNS query (UDP port 53).</strong> Default destination: your system's configured DNS resolvers (up to three). Asks for <code>www.apple.com</code>, every 10 seconds.</li>
