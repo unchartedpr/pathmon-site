@@ -102,7 +102,7 @@
 <p>If you updated from an earlier version, your saved list may still have the old TCP check (1.1.1.1 port 443). "Reset to Defaults" on the Targets screen gives the current set, but removes your own targets and changes, and forgets that your gateway answered ping. Back up your targets first.</p>
 
 <h3>3. Why does Pathmon have permission for incoming network connections?</h3>
-<p>The Mac App Store version runs in the macOS App Sandbox. It declares the "network server" permission only because macOS requires it for the app to receive replies to its own pings. Pathmon does not run a server and does not accept incoming connections.</p>
+<p>The Mac App Store version runs in the macOS App Sandbox. Pathmon does not run a server and does not accept incoming connections.</p>
 
 <h3>4. A target never answers. Is it down?</h3>
 <p>Not necessarily. Some routers and servers ignore ping, and some networks block certain connections. For a target of any type that has never succeeded, Pathmon says on the Diagnostics screen that it cannot assess it, and opens no incident and sends no notification until it has succeeded once. A target that has worked before is assessed even after a restart. If it is your router, compare with the TCP and HTTPS results and check System Settings &gt; Privacy &amp; Security &gt; Local Network.</p>
