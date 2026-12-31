@@ -89,7 +89,9 @@
 <h2>Frequently asked questions</h2>
 
 <h3>1. Does Pathmon collect or send any data?</h3>
-<p>The developer receives no data from the app. Pathmon sends only its own network probes, to the destinations it monitors. Those destinations can see your IP address, and your DNS resolver sees the DNS queries. See the <a href="privacy.html">privacy policy</a>.</p>
+<p>The app sends no data to the developer. Pathmon sends its own network probes to the destinations it monitors. Those destinations can see your IP address, and your DNS resolver sees the DNS queries.</p>
+<p>Version 1.0 does not look up your public IP address. Version 1.1.0 and later can show it on Overview. This is off by default. If you turn it on in Settings &gt; Privacy, Pathmon asks a Cloudflare server for the address. The address is not saved or exported.</p>
+<p>If you test a beta version, Apple's TestFlight shares crash logs, usage information and your feedback with the developer. See the <a href="privacy.html">privacy policy</a>.</p>
 
 <h3>2. What does Pathmon check by default?</h3>
 <ul>
@@ -108,7 +110,7 @@
 <p>Not necessarily. Some routers and servers ignore ping, and some networks block certain connections. For a target of any type that has never succeeded, Pathmon says on the Diagnostics screen that it cannot assess it, and opens no incident and sends no notification until it has succeeded once. A target that has worked before is assessed even after a restart. If it is your router, compare with the TCP and HTTPS results and check System Settings &gt; Privacy &amp; Security &gt; Local Network.</p>
 
 <h3>5. I do not get notifications.</h3>
-<p>Check that notifications are turned on in Pathmon's Settings &gt; Notifications, that Pathmon is allowed in System Settings &gt; Notifications, and that a Focus mode is not hiding them. Pathmon sends at most one notification per target every 5 minutes. It sends none during sleep, pauses or the short grace period after waking or a network change.</p>
+<p>Check that notifications are turned on in Pathmon's Settings &gt; Notifications, that Pathmon is allowed in System Settings &gt; Notifications, and that a Focus mode is not hiding them. Pathmon sends at most one alert per target every 5 minutes; a recovery notification can follow sooner. It sends none during sleep, pauses or the short grace period after waking or a network change.</p>
 <p>Notifications that arrive close together are grouped into one summary, so they can arrive a little later: usually up to 10 seconds, or up to a minute shortly after another notification.</p>
 
 <h3>6. Does closing the window stop monitoring?</h3>
